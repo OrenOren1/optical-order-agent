@@ -1,0 +1,240 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "form_type",
+    "supplier",
+    "order",
+    "prescription",
+    "measurements",
+    "lens",
+    "frame",
+    "individual_params",
+    "notes_freetext",
+    "unreadable_regions",
+    "uncertain_fields"
+  ],
+  "properties": {
+    "form_type": {
+      "type": "string",
+      "enum": [
+        "sagam_classic_order",
+        "sagam_lens_order",
+        "unica_order",
+        "rx_card",
+        "not_an_order",
+        "unknown"
+      ]
+    },
+    "supplier": { "type": ["string", "null"] },
+    "order": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "order_number",
+        "date",
+        "optician_name",
+        "customer_name",
+        "customer_number",
+        "ordered_by"
+      ],
+      "properties": {
+        "order_number": { "type": ["string", "null"] },
+        "date": { "type": ["string", "null"] },
+        "optician_name": { "type": ["string", "null"] },
+        "customer_name": { "type": ["string", "null"] },
+        "customer_number": { "type": ["string", "null"] },
+        "ordered_by": { "type": ["string", "null"] }
+      }
+    },
+    "prescription": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["distance", "near"],
+      "properties": {
+        "distance": { "$ref": "#/$defs/rx_pair" },
+        "near": { "$ref": "#/$defs/rx_pair" }
+      }
+    },
+    "measurements": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "pd_far_r",
+        "pd_far_l",
+        "pd_far_bin",
+        "pd_near_r",
+        "pd_near_l",
+        "pd_near_bin",
+        "segment_height_r",
+        "segment_height_l"
+      ],
+      "properties": {
+        "pd_far_r": { "type": ["number", "null"] },
+        "pd_far_l": { "type": ["number", "null"] },
+        "pd_far_bin": { "type": ["number", "null"] },
+        "pd_near_r": { "type": ["number", "null"] },
+        "pd_near_l": { "type": ["number", "null"] },
+        "pd_near_bin": { "type": ["number", "null"] },
+        "segment_height_r": { "type": ["number", "null"] },
+        "segment_height_l": { "type": ["number", "null"] }
+      }
+    },
+    "lens": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "category",
+        "design_name",
+        "design_variant",
+        "index",
+        "material_options",
+        "coatings",
+        "tint",
+        "lens_type_freetext",
+        "diameter",
+        "special_instructions"
+      ],
+      "properties": {
+        "category": {
+          "type": ["string", "null"],
+          "enum": [
+            "single_vision",
+            "bifocal",
+            "progressive",
+            "office",
+            "multifocal",
+            "protect",
+            "transition",
+            "photo_active",
+            null
+          ]
+        },
+        "design_name": { "type": ["string", "null"] },
+        "design_variant": { "type": ["string", "null"] },
+        "index": { "type": ["number", "null"] },
+        "material_options": { "type": "array", "items": { "type": "string" } },
+        "coatings": { "type": "array", "items": { "type": "string" } },
+        "tint": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["color", "style"],
+          "properties": {
+            "color": { "type": ["string", "null"] },
+            "style": { "type": ["string", "null"], "enum": ["full", "gradient", null] }
+          }
+        },
+        "lens_type_freetext": { "type": ["string", "null"] },
+        "diameter": { "type": ["string", "null"] },
+        "special_instructions": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "frame": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "supply_type",
+        "frame_type_freetext",
+        "eye_width_mm",
+        "eye_height_mm",
+        "bridge_mm",
+        "has_shape_tracing",
+        "unica_shape_name",
+        "unica_shape_number",
+        "unica_lens_size",
+        "unica_print_number",
+        "unica_frame_color",
+        "unica_finish_freetext"
+      ],
+      "properties": {
+        "supply_type": {
+          "type": ["string", "null"],
+          "enum": ["regular", "nylon", "drilled", "stock", "production", null]
+        },
+        "frame_type_freetext": { "type": ["string", "null"] },
+        "eye_width_mm": { "type": ["number", "null"] },
+        "eye_height_mm": { "type": ["number", "null"] },
+        "bridge_mm": { "type": ["number", "null"] },
+        "has_shape_tracing": { "type": "boolean" },
+        "unica_shape_name": { "type": ["string", "null"] },
+        "unica_shape_number": { "type": ["string", "null"] },
+        "unica_lens_size": { "type": ["string", "null"], "enum": ["S", "M", "L", null] },
+        "unica_print_number": { "type": ["string", "null"] },
+        "unica_frame_color": {
+          "type": ["string", "null"],
+          "enum": ["black", "gold", "gun", null]
+        },
+        "unica_finish_freetext": { "type": ["string", "null"] }
+      }
+    },
+    "individual_params": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["cvd", "pantoscopic_angle", "ffa", "curvature", "distance_mm"],
+      "properties": {
+        "cvd": { "type": ["number", "null"] },
+        "pantoscopic_angle": { "type": ["number", "null"] },
+        "ffa": { "type": ["number", "null"] },
+        "curvature": { "type": ["number", "null"] },
+        "distance_mm": { "type": ["number", "null"] }
+      }
+    },
+    "notes_freetext": { "type": "array", "items": { "type": "string" } },
+    "unreadable_regions": { "type": "array", "items": { "type": "string" } },
+    "uncertain_fields": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "field_path",
+          "condition",
+          "value_guess",
+          "reason",
+          "validation_question_he"
+        ],
+        "properties": {
+          "field_path": { "type": "string" },
+          "condition": {
+            "type": "string",
+            "enum": [
+              "unreadable",
+              "ambiguous_reading",
+              "rubric_ambiguity",
+              "value_not_in_catalog"
+            ]
+          },
+          "value_guess": { "type": ["string", "null"] },
+          "reason": { "type": "string" },
+          "validation_question_he": { "type": "string" }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "rx_pair": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["R", "L"],
+      "properties": {
+        "R": { "$ref": "#/$defs/rx_eye" },
+        "L": { "$ref": "#/$defs/rx_eye" }
+      }
+    },
+    "rx_eye": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["sph", "cyl", "axis", "add", "prism", "base", "dec", "special_base"],
+      "properties": {
+        "sph": { "type": ["string", "null"] },
+        "cyl": { "type": ["string", "null"] },
+        "axis": { "type": ["string", "null"] },
+        "add": { "type": ["string", "null"] },
+        "prism": { "type": ["string", "null"] },
+        "base": { "type": ["string", "null"] },
+        "dec": { "type": ["string", "null"] },
+        "special_base": { "type": ["string", "null"] }
+      }
+    }
+  }
+}

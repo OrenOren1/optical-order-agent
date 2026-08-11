@@ -1,0 +1,12 @@
+.env
+.venv/
+__pycache__/
+*.pyc
+samples/raw/*
+samples/extracted/*
+samples/corrected/*
+!samples/raw/.gitkeep
+!samples/extracted/.gitkeep
+!samples/corrected/.gitkeep
+lambda_api/build/
+lambda_api/dist/
